@@ -71,24 +71,26 @@ body {
 .preferences { gap: 8px 12px; }
 
 .preferences label {
-  display: grid;
-  gap: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
 }
 
 .preferences select {
-  min-height: 44px;
+  min-height: 32px;
   min-width: 0;
-  width: 100%;
-  padding: 6px 10px;
+  max-width: 100%;
+  padding: 4px 8px;
   border: 1px solid var(--control-border);
-  border-radius: 10px;
+  border-radius: 7px;
   background: var(--input-bg);
   color: var(--text);
   font: inherit;
-  font-size: 1rem;
 }
+
+.project-version { color: var(--muted); font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
 
 .hero h1 {
   margin: 0 0 12px;
@@ -234,12 +236,64 @@ code { color: var(--text); }
 
 .result summary { cursor: pointer; }
 
-.footer {
-  margin-top: 18px;
+.history h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+
+.history p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.history ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.history button:hover:not(:disabled),
+.history button[aria-current] {
+  border-color: var(--accent);
+  background: var(--input-bg);
+}
+
+.history time,
+.history-status {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.history-status { grid-column: 1 / -1; }
+.history-status.ok { color: var(--ok); }
+.history-status.warn { color: var(--warn); }
+.history-status.bad { color: var(--bad); }
+
+.probe-from {
+  margin: 18px 0 0;
   color: var(--muted);
   font-size: 0.85rem;
   overflow-wrap: anywhere;
 }
+
+.probe-from:empty { display: none; }
 
 .docs {
   line-height: 1.6;
@@ -270,9 +324,13 @@ code { color: var(--text); }
   .shell { padding-top: 12px; }
   .panel { margin-top: 18px; padding: 16px; }
   .row, .grid { grid-template-columns: minmax(0, 1fr); }
-  .preferences {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-  }
+  .preferences label { display: grid; gap: 4px; }
+}
+
+@media (pointer: coarse) {
+  .preferences select { min-height: 44px; }
+}
+
+@media (max-width: 420px) {
+  .history button { grid-template-columns: minmax(0, 1fr); }
 }
